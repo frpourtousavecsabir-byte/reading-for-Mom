@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+    rel="stylesheet">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+    rel="stylesheet">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>READING</title>
+  <link rel="stylesheet" href="global.css">
+  <link rel="stylesheet" href="text.css" >
+  <!--/cssReading2-->
+  <link rel="icon" type="image/svg+xml" href="Pictures/logo.svg">
+  <style>
+
+
+  </style>
+</head>
+
+<body>
+  <header class="header js-header">
+   
+    <div class="left-side">
+        <img style="height: 2rem; border-radius: 50%; margin-right: 0.5rem;" src="img/mama.jpeg"> 
+        <span class="logo-text">الأستاذة خديجة</span>
+      </div>
+    
+  </header>
+  <div class="header2 js-header2">
+    <!--<button id="reset"></button>
+    <button id="start"></button>-->
+    <progress id="progress" value="180" max="180"></progress>
+    <p class="time"><span class="time" id="min"></span><span id="second"></span></p>
+  </div>
+
+  <main class="js-main">
+    
+    <div style="display: flex;
+    padding: 0rem 1rem;
+    ">
+      <div class='todmin'>
+        <p class=" today
+          ">قراءة اليوم<button class="student-button" id="nadirah"></button></p>
+        <span class="min-number">حوالي 3 دقائق</span>
+        
+        <div id="pic"></div>    
+
+    <div class="textButton">
+      <div class="toread" id="text"></div>
+      
+    </div>
+    <div id="documentAll"></div>
+  </main>
+ 
+  <div id="conten"></div>
+  <div id="contDef"></div>
+</body>
+<script>
+
+ const textFrom = localStorage.getItem('text');
+ const picture = localStorage.getItem('img');
+ console.log(textFrom);
+
+
+ const pic = document.getElementById('pic');
+ console.log(picture);
+ pic.innerHTML = picture;
+ pic.classList.add('topPic')
+ 
+ const text = document.getElementById('text');
+
+ const texto = textFrom;
+ const splitText = texto.split(' ')
+                      
+ 
+
+
+  
+   
+ 
+ splitText.forEach(element => {
+     const word = document.createElement('span');
+     word.innerHTML = `<span style="cursor:pointer">${element} </span>`;
+     
+
+     text.appendChild(word);
+    
+     const audio = speechSynthesis;
+     word.addEventListener('click', () => {
+       const thisword = new SpeechSynthesisUtterance(word.textContent);
+       console.log(word.textContent);
+       thisword.lang = 'ar-SA'
+       audio.speak(thisword);
+       
+     })
+    });
+   
+  
+
+
+
+
+
+
+
+</script>
+
+
+
+</html>
