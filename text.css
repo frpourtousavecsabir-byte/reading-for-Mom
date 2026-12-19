@@ -1,158 +1,4 @@
-.saber {
-  display: static;
-  color: var(--accent);
-  font-weight: 600;
-  transition: all 0.2s ease;
-  cursor: pointer;
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-underline-offset: 4px;
-}
-.saber-after {
-  display: static;
-  color: #A98a4a;
-  font-weight: 600;
-  transition: all 0.2s ease;
-  cursor: pointer;
-  text-decoration: underline dashed 1px;
-  text-decoration-color: #A98a4a;
-  text-underline-offset: 4px;
-}
-.saber:hover {
-  text-decoration-color: #0f8a5f;
-  color: #0f8a5f;
-  transform: scale(1.02);
-}
-.saber-after:hover {
-   text-decoration-color: #937741;
-  color: #937741;
-  transform: scale(1.02);
-}
-      
-      .header-after {
-      display: none;
-      }
-      
-      .all {
-        position:fixed;
-        background-color: rgba(0, 0, 0, 0.25);
-        backdrop-filter: blur(6px);
-        -webkit-backdrop-filter: (6px);
-        top: 0;
-        left: 0;
-        bottom: 0;
-        right: 0;
-      }
-      .code {
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-25%, -5%);
-        width: 80%;
-        height: auto;
-        min-height: fit-content;
-        flex-direction: column;
-        align-items: center;
-        padding: 0rem 0.5rem;
-        height: fit-content;
-        background-color: var(--bg-card);
-        border-radius: 15px;
-      }
-      .valid {
-        background-color: #E7EFE7;
-        color: #3F6B4A;
-        border-radius: 50%;
-        border: none;
-        font-size: 1.5rem;
-        margin-bottom: 1rem;
-      }
-      .session {
-        font-family: 'Poppins', serif;
-      font-weight: 600;
-      font-size: 1.5rem;
-      line-height: 1.2;
-      letter-spacing: -0.01em;
-      margin-top: 0.7rem;
-      margin-bottom: 0.5rem;
-      }
-      .sessionGoal {
-        font-family: 'Poppins', serif;
-      font-weight: 600;
-      font-size: 1.3rem;
-      line-height: 1.2;
-      letter-spacing: -0.01em;
-      margin-top: 0.7rem;
-      margin-bottom: 0.5rem;
-      }
-      .minReaded {
-        color: var(--text-muted);
-      font-weight: 600;
-      font-size: 1.2rem;
-      display: flex;
-      align-items: center;
-      color: #b08a4a;
-      margin-top: 0.5rem;
-      }
-      .minRemaining {
-         color: var(--text-muted);
-      font-weight: 500;
-      font-size: 1rem;
-      margin-top: 0.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #b08a4a;
-      }
-      .divCode {
-        height: 7rem;
-        width: 90%;
-        border-radius: 15px;
-        margin: 0.5rem 2rem;
-        background-color: #F6ECCB;
-        border: 2px dashed #A9841E ;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-      }
-      .toSend {
-        color: #A9841E;
-        font-weight: 700;
-        font-size: 1.25rem;
-        font-family: 'Space Mono', monospace;
-      }
-      .completion {
-        color:#8A7A5C;
-        font-weight: 100;
-        font-size: 1rem;
-        font-family: 'Inter', sans-serif;
-        margin-left: 2.5rem;
-        margin-top: 0.5rem;
-      }
-      .copier {
-        background-color: #A9841E;
-        border: none;
-        border-radius: 15px;
-        width: auto;
-        padding: 0 1.3rem;
-        height: 2rem;
-        margin-top: 2rem;
-        font-size: 1.2rem;
-        font-family: 'Inter', sans-serif;
-        color: #E7EFE7;
-      }
-      .relire {
-         background-color: #fffefa;
-        border: var(--line) 2px solid;
-        margin-top: 0.75rem;
-        width: 10rem;
-        border-radius: 15px;
-        height: 2rem;
-        font-size: 1.2rem;
-        font-family: 'Inter', sans-serif;
-        color: var(--text-muted);
-        
-      }
+
      .header2{
       display: flex;
       justify-content: space-between;
@@ -166,22 +12,7 @@
       padding: 0.5rem 1rem;
       margin-bottom: 1.1rem;
      }
-     .header2-after{
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background-color: var(--bg-card);
-      height: 2.5rem;
-      position: fixed;
-      top: 0;
-      right: 0;
-      left: 0;
-      padding: 0.5rem 1rem;
-      margin-bottom: 1.1rem;
-     }
-     .footer-after {
-      display: none;
-     }
+    
      /* lwaliiiiiiida*/
      .toread {
       direction: rtl;
@@ -189,13 +20,10 @@
        .pointerAr {
         cursor: pointer;
        }
-
-       padding: 2rem 1rem;
-  width: 90%;
-  max-width: 500px;
+       margin-inline-end: auto;
+      margin-inline-start: auto;
+       padding:1.5rem 1rem;
   height: auto;
-  margin-left: auto;
-  margin-right: auto;
   min-height: fit-content;
   font-size: 1rem;
   margin-bottom: 4.5rem;
@@ -226,6 +54,10 @@
      
      .textButton {
       display: grid;
+      margin-inline-end: auto;
+      margin-inline-start: auto;
+      margin-left: -1rem;
+      margin-right: -1rem;
      }
      .student-button {
       background-color: var(--bg-main);
