@@ -119,17 +119,7 @@ function test() {
       sec.textContent = String(secs).padStart(2, '0');
       
 
-       cents+=34;
-      localStorage.setItem('cents', cents);
-      cent.textContent = String(cents).padStart(3, '0').slice(0, 2);
-
-      if(cents > 986) {
-        cents = 0;
-        cent.textContent = String(cents).padStart(3, '0').slice(0, 2);
-        mads++;
-      localStorage.setItem('mads', mads);
-      mad.textContent = String(mads).padStart(1, '0');
-      }
+       
       
       
       if (secs > 59) {
@@ -143,6 +133,17 @@ function test() {
         localStorage.setItem('mins', mins);
 
        
+        cents+=34;
+      localStorage.setItem('cents', cents);
+      cent.textContent = String(cents).padStart(3, '0').slice(0, 2);
+
+      if(cents > 986) {
+        cents = 0;
+        cent.textContent = String(cents).padStart(3, '0').slice(0, 2);
+        mads++;
+      localStorage.setItem('mads', mads);
+      mad.textContent = String(mads).padStart(1, '0');
+      }
         
     
         if (mins > 59) {
