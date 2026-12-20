@@ -1,6 +1,51 @@
 const textFrom = localStorage.getItem('text');
 const picture = localStorage.getItem('img');
 
+const darkness = document.getElementById('text');
+const darknessButton = document.getElementById('darkness');
+
+const darkbut = document.querySelector('.darkbut');
+darkbut.classList.add('svgDark');
+darkness.classList.add('toread');
+
+
+let saber =localStorage.getItem('saber');
+console.log(saber);
+
+if( saber === 'false') {
+ darkness.classList.remove('toread');
+    darkbut.classList.remove('svgDark');
+  
+    darkness.classList.add('toreadDark');
+    darkbut.classList.add('svgDarkAfter');
+} else if(saber === 'true') {
+  darkness.classList.add('toread');
+    darkbut.classList.add('svgDark');
+  
+    darkness.classList.remove('toreadDark');
+    darkbut.classList.remove('svgDarkAfter');
+}
+darknessButton.addEventListener('click', ()=> {
+  if(darkbut.classList.contains('svgDark'))  {
+    darkness.classList.remove('toread');
+    darkbut.classList.remove('svgDark');
+  
+    darkness.classList.add('toreadDark');
+    darkbut.classList.add('svgDarkAfter');
+    saber = false;
+    localStorage.setItem('saber', saber);
+    console.log(saber);
+  } else {
+     darkness.classList.add('toread');
+    darkbut.classList.add('svgDark');
+  
+    darkness.classList.remove('toreadDark');
+    darkbut.classList.remove('svgDarkAfter');
+   saber = true;;
+   localStorage.setItem('saber', saber);
+   console.log(saber);
+  }
+});
 
 const pic = document.getElementById('pic');
 pic.innerHTML = picture;

@@ -36,6 +36,21 @@
       margin-right: 0.3rem;
       margin-left: 0.3rem;
      }
+     .svgDark{
+      fill: rgb(194, 191, 191);
+      background-color: #4b4b4b;
+      border-radius: 14px;
+      width: 1.5rem;
+      height: 1.5rem;
+     }
+     .svgDarkAfter{
+      fill: rgb(66, 66, 66);
+      background-color: #e5e3e3;
+      border-radius: 14px;
+      width: 1.5rem;
+      height: 1.5rem;
+     }
+     
      .image {
       height: 5rem;
       border-radius: 1.5rem;
@@ -92,6 +107,36 @@
   border: 1px solid var(--line);
   background: 
   var(--bg-card)
+  repeating-linear-gradient(
+            to bottom,
+            transparent 0px,
+            transparent 27px,
+            #D2DEEE 28.6px
+            );
+     }
+     .toreadDark {
+      direction: rtl;
+       text-align: center;
+       .pointerAr {
+        cursor: pointer;
+       }
+       margin-inline-end: auto;
+      margin-inline-start: auto;
+       padding:1.5rem 1rem;
+  height: auto;
+  color: white;
+  min-height: fit-content;
+  font-size: 1rem;
+  margin-bottom: 4.5rem;
+  line-height: 1.8;
+  white-space: pre-line;
+  font-family: 'Literata', sans-serif;
+  position: static;
+  border-radius: 25px;
+  box-shadow: 0 1px 1px rgba(43, 36, 28, 0.04), 0 20px 40px -12px rgba(43, 36, 28, 0.16);
+  border: 1px solid var(--line);
+  background: 
+  black
   repeating-linear-gradient(
             to bottom,
             transparent 0px,
