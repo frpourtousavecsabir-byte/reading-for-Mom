@@ -24,8 +24,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <title>READING</title>
-  <link rel="stylesheet" href="global.css">
-  <link rel="stylesheet" href="text.css" >
+  <link rel="stylesheet" href="Styles/global.css">
+  <link rel="stylesheet" href="Styles/text.css" >
   <!--/cssReading2-->
   <link rel="icon" type="image/svg+xml" href="Pictures/logo.svg">
   <style>
@@ -37,17 +37,16 @@
 <body>
   <header class="header js-header">
    
-    <div class="left-side">
+    <div id="khad" class="left-side">
         <img style="height: 2rem; border-radius: 50%; margin-right: 0.5rem;" src="img/mama.jpeg"> 
         <span class="logo-text">الأستاذة خديجة</span>
       </div>
     
   </header>
   <div class="header2 js-header2">
-    <!--<button id="reset"></button>
-    <button id="start"></button>-->
+    <p class="time"><img class="svgTimer" src="svg/timer_24dp_48752C_FILL0_wght400_GRAD0_opsz24 (1).svg"><span id="hour" style="color: green;"></span>:<span id="min" style="color: orangered;"></span>:<span id="sec"></span></p>
     <progress id="progress" value="180" max="180"></progress>
-    <p class="time"><span class="time" id="min"></span><span id="second"></span></p>
+    <p class="money"><span id="mad"></span>:<span id="cent"></span><img class="svgMoney" src="svg/money_bag_24dp_48752C_FILL0_wght400_GRAD0_opsz24.svg"></span></p>
   </div>
 
   <main class="js-main">
@@ -72,55 +71,7 @@
   <div id="conten"></div>
   <div id="contDef"></div>
 </body>
-<script>
-
- const textFrom = localStorage.getItem('text');
- const picture = localStorage.getItem('img');
- console.log(textFrom);
-
-
- const pic = document.getElementById('pic');
- console.log(picture);
- pic.innerHTML = picture;
- pic.classList.add('topPic')
- 
- const text = document.getElementById('text');
-
- const texto = textFrom;
- const splitText = texto.split(' ')
-                      
- 
-
-
-  
-   
- 
- splitText.forEach(element => {
-     const word = document.createElement('span');
-     word.innerHTML = `<span style="cursor:pointer">${element} </span>`;
-     
-
-     text.appendChild(word);
-    
-     const audio = speechSynthesis;
-     word.addEventListener('click', () => {
-       const thisword = new SpeechSynthesisUtterance(word.textContent);
-       console.log(word.textContent);
-       thisword.lang = 'ar-SA'
-       audio.speak(thisword);
-       
-     })
-    });
-   
-  
-
-
-
-
-
-
-
-</script>
+<script src="Js/story.js"></script>
 
 
 

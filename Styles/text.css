@@ -15,6 +15,27 @@
      .topPic {
       text-align: center;
      }
+     .time {
+      display: flex;
+      align-content: center;
+      align-items: center;
+      margin-right: 1rem;
+     }
+     .money{
+      display: flex;
+      margin-left: 1rem;
+      color: green;
+      font-size: 1rem;
+      font-family: 'spaceMono', monospace;
+      align-content: center;
+      align-items: center;
+     }
+     .svgTimer,
+     .svgMoney {
+      height: 1rem;
+      margin-right: 0.3rem;
+      margin-left: 0.3rem;
+     }
      .image {
       height: 5rem;
       border-radius: 1.5rem;
