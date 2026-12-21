@@ -117,7 +117,7 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
     word.addEventListener('click', () => {
       const thisword = new SpeechSynthesisUtterance(word.textContent);
       console.log(word.textContent);
-      thisword.lang = 'ar-SA'
+      thisword.lang = 'fr-FR'
       audio.speak(thisword);
 
     })
@@ -265,7 +265,7 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
     word.addEventListener('click', () => {
       const thisword = new SpeechSynthesisUtterance(word.textContent);
       console.log(word.textContent);
-      thisword.lang = 'fr-FR'
+      thisword.lang = 'ar-SA';
       audio.speak(thisword);
 
     })
@@ -482,7 +482,7 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
 
 
 
-          if (secsMama > 59) {
+          if (secsMama > 59)  {
             secsMama = 0;
             sec.textContent = String(secsMama).padStart(2, '0');
             localStorage.setItem('secsMama', secsMama);
