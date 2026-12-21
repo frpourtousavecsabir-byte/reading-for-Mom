@@ -65,7 +65,7 @@ darknessButton.addEventListener('click', ()=> {
 const text = document.getElementById('text');
 
 const texto = textFrom;
-const splitText = texto.split(' ')
+let splitText = texto.split(' ')
 
 
 const hour = document.getElementById('hour');
@@ -97,7 +97,28 @@ let madsMama = Number(localStorage.getItem('madsMama')) || 0;
 
 
 
+
 if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margin-right: 0.5rem;" src="img/loaye.jpeg"> <span class="logo-text">الْأُسْتَاذَ لُؤَاي</span>`) {
+  
+  const speech = new SpeechRecognition();
+  speech.lang =  'fr-FR'
+   speech.start();
+  let resultArray = [];
+
+  speech.addEventListener('result', (event) => {
+  let reslts = event.results[event.results.length - 1].isFinal;
+  if(reslts === true) {
+  let rslt = event.results[0][0].transcript
+  resultArray.push(...rslt.split(' '));
+  }
+  });
+
+  speech.onend = () => {
+    speech.start();
+  }
+  
+  
+
   console.log('satrt');
   hour.textContent = String(hoursLoaye).padStart(2, '0');
   min.textContent = String(minsLoaye).padStart(2, '0');
@@ -110,6 +131,7 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
     const word = document.createElement('span');
     word.innerHTML = `<span style="cursor:pointer">${element} </span>`;
 
+    
 
     text.appendChild(word);
 
@@ -125,8 +147,9 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
 
 
   let startInterval;
-
+  
   function test() {
+    
     async function getStream() {
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: true
@@ -144,31 +167,41 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
       const audContext = new AudioContext();
 
       const recup = audContext.createMediaStreamSource(pist);
+
       const analyser = audContext.createAnalyser();
       recup.connect(analyser);
-
+      
       const graphie = new Uint8Array(analyser.fftSize);
-
+      
       let silenceTimer = null;
       let isReading = false;
       startInterval = setInterval(function () {
+       
         let voixDetectee = false;
         analyser.getByteTimeDomainData(graphie);
-
+        
         graphie.forEach(element => {
           if (Math.abs(element - 128) > 10) {
             console.log('start');
             voixDetectee = true;
           }
         });
-
-        if (voixDetectee === true) {
-
-
+        
+        console.log(resultArray[resultArray.length-1]);
+       const continu = splitText.some(element => {
+          return element ===  resultArray[resultArray.length-1];
+       });
+    
+        if(continu) {
+          console.log('oh yeah');
+        }
+        
+        if (voixDetectee === true && continu) {
+          
           clearTimeout(silenceTimer);
           silenceTimer = null;
           isReading = true;
-
+          
         } else if (silenceTimer === null) {
           isReading = true;
           silenceTimer = setTimeout(function () {
@@ -176,7 +209,7 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
             isReading = false;
           }, 5000);
         }
-
+        
         if (isReading === true) {
           secsLoaye++;
 
@@ -248,7 +281,25 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
 
 
 } else if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margin-right: 0.5rem;" src="img/chada.jpeg"> <span class="logo-text">الْأُسْتَاذَةُ شَدَى</span>`) {
-   hour.textContent = String(hoursChada).padStart(2, '0');
+
+const speech = new SpeechRecognition();
+speech.lang = 'ar-SA';
+speech.start();
+
+ let rsltsArray = [];
+speech.addEventListener('result', (event) => {
+ let reslts= event.results[event.results.length - 1].isFinal;
+ if(reslts === true) {
+ let rslt = event.results[0][0].transcript;
+  rsltsArray.push(...rslt.split(' '));
+ }
+});
+
+ speech.onend = () => {
+  speech.start();
+ }
+
+  hour.textContent = String(hoursChada).padStart(2, '0');
   min.textContent = String(minsChada).padStart(2, '0');
   sec.textContent = String(secsChada).padStart(2, '0');
   cent.textContent = String(centsChada).padStart(3, '0').slice(0, 2);
@@ -310,7 +361,18 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
           }
         });
 
-        if (voixDetectee === true) {
+        splitText = splitText.map(word => word.replace(/[\u064B-\u065F\u0670]/g, ''));
+
+
+        console.log(rsltsArray[rsltsArray.length -1]);
+        const continu = splitText.some(element => {
+          return element === rsltsArray[rsltsArray.length -1]
+        })
+        if(continu) {
+          console.log('go');
+        }
+
+        if (voixDetectee === true && continu) {
 
 
           clearTimeout(silenceTimer);
@@ -395,6 +457,25 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
 
 
 } else if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margin-right: 0.5rem;" src="img/mama.jpeg"> <span class="logo-text">الْأُسْتَاذَةُ خَدِيجَةُ</span>`) {
+
+  const speech = new SpeechRecognition();
+speech.lang = 'ar-SA';
+speech.start();
+
+ let rsltsArray = [];
+speech.addEventListener('result', (event) => {
+ let reslts= event.results[event.results.length - 1].isFinal;
+ if(reslts === true) {
+ let rslt = event.results[0][0].transcript;
+  rsltsArray.push(...rslt.split(' '));
+ }
+});
+
+ speech.onend = () => {
+  speech.start();
+ }
+
+
   hour.textContent = String(hoursMama).padStart(2, '0');
   min.textContent = String(minsMama).padStart(2, '0');
   sec.textContent = String(secsMama).padStart(2, '0');
@@ -457,7 +538,19 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
           }
         });
 
-        if (voixDetectee === true) {
+
+        splitText = splitText.map(word => word.replace(/[\u064B-\u065F\u0670]/g, ''));
+
+
+        console.log(rsltsArray[rsltsArray.length -1]);
+        const continu = splitText.some(element => {
+          return element === rsltsArray[rsltsArray.length -1]
+        })
+        if(continu) {
+          console.log('go');
+        }
+
+        if (voixDetectee === true && continu) {
 
 
           clearTimeout(silenceTimer);
@@ -482,7 +575,7 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
 
 
 
-          if (secsMama > 59)  {
+          if (secsMama > 59) {
             secsMama = 0;
             sec.textContent = String(secsMama).padStart(2, '0');
             localStorage.setItem('secsMama', secsMama);
