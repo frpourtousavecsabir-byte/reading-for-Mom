@@ -194,7 +194,6 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
 
 
             minsLoaye++;
-            min.textContent = String(minsLoaye).padStart(2, '0');
             localStorage.setItem('minsLoaye', minsLoaye);
 
 
@@ -214,6 +213,7 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
             if (minsLoaye > 59) {
               minsLoaye = 0;
               localStorage.setItem('minsLoaye', minsLoaye);
+            min.textContent = String(minsLoaye).padStart(2, '0');
 
               hoursLoaye++;
               hour.textContent = String(hoursLoaye).padStart(2, '0');
@@ -342,7 +342,6 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
 
 
             minsChada++;
-            min.textContent = String(minsChada).padStart(2, '0');
             localStorage.setItem('minsChada', minsChada);
 
 
@@ -361,6 +360,7 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
 
             if (minsChada > 59) {
               minsChada = 0;
+             min.textContent = String(minsChada).padStart(2, '0');
               localStorage.setItem('minsChada', minsChada);
 
               hoursChada++;
@@ -489,7 +489,6 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
 
 
             minsMama++;
-            min.textContent = String(minsMama).padStart(2, '0');
             localStorage.setItem('minsMama', minsMama);
 
 
@@ -508,6 +507,7 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
 
             if (minsMama > 59) {
               minsMama = 0;
+             min.textContent = String(minsMama).padStart(2, '0');
               localStorage.setItem('minsMama', minsMama);
 
               hoursMama++;
