@@ -1,11 +1,20 @@
+const readerImg = document.getElementById('readerImg');
+
+readerImg.innerHTML = `${localStorage.getItem('mamaImg')} <span class="logo-text">${localStorage.getItem('mamaName')}</span>`;
+console.log(localStorage.getItem('mamaName'));
+
+
+
 const textFrom = localStorage.getItem('text');
 const picture = localStorage.getItem('img');
+//image en haut header
 
+
+/*
 const darkness = document.getElementById('text');
 const darknessButton = document.getElementById('darkness');
 
 const darkbut = document.querySelector('.darkbut');
-darkbut.classList.add('svgDark');
 darkness.classList.add('toread');
 
 
@@ -46,10 +55,12 @@ darknessButton.addEventListener('click', ()=> {
    console.log(saber);
   }
 });
+//darkness
+*/
 
-const pic = document.getElementById('pic');
-pic.innerHTML = picture;
-pic.classList.add('topPic')
+
+
+
 
 const text = document.getElementById('text');
 
@@ -57,168 +68,478 @@ const texto = textFrom;
 const splitText = texto.split(' ')
 
 
-
-
-
-
-
-splitText.forEach(element => {
-  const word = document.createElement('span');
-  word.innerHTML = `<span style="cursor:pointer">${element} </span>`;
-
-
-  text.appendChild(word);
-
-  const audio = speechSynthesis;
-  word.addEventListener('click', () => {
-    const thisword = new SpeechSynthesisUtterance(word.textContent);
-    console.log(word.textContent);
-    thisword.lang = 'ar-SA'
-    audio.speak(thisword);
-
-  })
-});
-
 const hour = document.getElementById('hour');
 const min = document.getElementById('min');
 const sec = document.getElementById('sec');
 const cent = document.getElementById('cent');
 const mad = document.getElementById('mad');
 
-let hours =Number(localStorage.getItem('hours')) || 0;
-let mins = Number(localStorage.getItem('mins') )|| 0;
-let secs = Number(localStorage.getItem('secs'))|| 0;
-let cents = Number(localStorage.getItem('cents'))|| 0;
-let mads = Number(localStorage.getItem('mads'))|| 0;
+let hoursLoaye = Number(localStorage.getItem('hoursLoaye')) || 0;
+let minsLoaye = Number(localStorage.getItem('minsLoaye')) || 0;
+let secsLoaye = Number(localStorage.getItem('secsLoaye')) || 0;
+let centsLoaye = Number(localStorage.getItem('centsLoaye')) || 0;
+let madsLoaye = Number(localStorage.getItem('madsLoaye')) || 0;
 
-hour.textContent = String(hours).padStart(2, '0');
-min.textContent = String(mins).padStart(2, '0');
-sec.textContent = String(secs).padStart(2, '0');
-cent.textContent = String(cents).padStart(3, '0').slice(0, 2);
-mad.textContent = String(mads).padStart(1, '0');
+let hoursChada = Number(localStorage.getItem('hoursChada')) || 0;
+let minsChada = Number(localStorage.getItem('minsChada')) || 0;
+let secsChada = Number(localStorage.getItem('secsChada')) || 0;
+let centsChada = Number(localStorage.getItem('centsChada')) || 0;
+let madsChada = Number(localStorage.getItem('madsChada')) || 0;
+
+let hoursMama = Number(localStorage.getItem('hoursMama')) || 0;
+let minsMama = Number(localStorage.getItem('minsMama')) || 0;
+let secsMama = Number(localStorage.getItem('secsMama')) || 0;
+let centsMama = Number(localStorage.getItem('centsMama')) || 0;
+let madsMama = Number(localStorage.getItem('madsMama')) || 0;
 
 
 
- 
- 
 
 
 
-let startInterval;
+if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margin-right: 0.5rem;" src="img/loaye.jpeg"> <span class="logo-text">الْأُسْتَاذَ لُؤَاي</span>`) {
+  console.log('satrt');
+  hour.textContent = String(hoursLoaye).padStart(2, '0');
+  min.textContent = String(minsLoaye).padStart(2, '0');
+  sec.textContent = String(secsLoaye).padStart(2, '0');
+  cent.textContent = String(centsLoaye).padStart(3, '0').slice(0, 2);
+  mad.textContent = String(madsLoaye).padStart(1, '0');
 
-function test() {
-  async function getStream() {
-    const stream = await navigator.mediaDevices.getUserMedia({
-      audio: true
-    });
-    return stream;
-  }
 
-  let audio = getStream;
-  let allPist = [];
-  async  function startAuido() {
-    let pist = await audio();
-    const tracks = pist.getAudioTracks();
-    allPist.push(...tracks)
+  splitText.forEach(element => {
+    const word = document.createElement('span');
+    word.innerHTML = `<span style="cursor:pointer">${element} </span>`;
 
-  const audContext = new AudioContext();
-  
-  const recup = audContext.createMediaStreamSource(pist);
-  const analyser = audContext.createAnalyser();
-  recup.connect(analyser);
-  
-  const graphie = new Uint8Array(analyser.fftSize);
-  
-  let silenceTimer = null;
-  let isReading = false;
-  startInterval = setInterval(function () {
-    let voixDetectee = false;
-  analyser.getByteTimeDomainData(graphie);
 
-  graphie.forEach(element => {
-    if(Math.abs(element - 128) > 10) {
-      console.log('start');
-      voixDetectee = true;
-    } 
+    text.appendChild(word);
+
+    const audio = speechSynthesis;
+    word.addEventListener('click', () => {
+      const thisword = new SpeechSynthesisUtterance(word.textContent);
+      console.log(word.textContent);
+      thisword.lang = 'ar-SA'
+      audio.speak(thisword);
+
+    })
   });
 
-  if(voixDetectee === true) {
-    
-   
-            clearTimeout(silenceTimer);
-            silenceTimer = null;
-             isReading = true;
 
-      } else if(silenceTimer === null){
-        isReading = true;
-       silenceTimer = setTimeout(function() {
-       console.log('stop');
-       isReading = false;
-       }, 5000);
+  let startInterval;
+
+  function test() {
+    async function getStream() {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: true
+      });
+      return stream;
     }
-     
-    if (isReading === true) {
-       secs++;
 
-      localStorage.setItem('secs', secs);
-      sec.textContent = String(secs).padStart(2, '0');
-      
+    let audio = getStream;
+    let allPist = [];
+    async function startAuido() {
+      let pist = await audio();
+      const tracks = pist.getAudioTracks();
+      allPist.push(...tracks)
 
-       
-      
-      
-      if (secs > 59) {
-        secs = 0;
-        sec.textContent = String(secs).padStart(2, '0');
-        localStorage.setItem('secs', secs);
+      const audContext = new AudioContext();
 
-        
-        mins++;
-        min.textContent = String(mins).padStart(2, '0');
-        localStorage.setItem('mins', mins);
+      const recup = audContext.createMediaStreamSource(pist);
+      const analyser = audContext.createAnalyser();
+      recup.connect(analyser);
 
-       
-        cents+=34;
-      localStorage.setItem('cents', cents);
-      cent.textContent = String(cents).padStart(3, '0').slice(0, 2);
+      const graphie = new Uint8Array(analyser.fftSize);
 
-      if(cents > 986) {
-        cents = 0;
-        cent.textContent = String(cents).padStart(3, '0').slice(0, 2);
-        mads++;
-      localStorage.setItem('mads', mads);
-      mad.textContent = String(mads).padStart(1, '0');
-      }
-        
-    
-        if (mins > 59) {
-          mins = 0;
-          localStorage.setItem('mins', mins);
-    
-          hours++;
-          hour.textContent = String(hours).padStart(2, '0'); 
-          localStorage.setItem('hours', hours);
-    
+      let silenceTimer = null;
+      let isReading = false;
+      startInterval = setInterval(function () {
+        let voixDetectee = false;
+        analyser.getByteTimeDomainData(graphie);
+
+        graphie.forEach(element => {
+          if (Math.abs(element - 128) > 10) {
+            console.log('start');
+            voixDetectee = true;
+          }
+        });
+
+        if (voixDetectee === true) {
+
+
+          clearTimeout(silenceTimer);
+          silenceTimer = null;
+          isReading = true;
+
+        } else if (silenceTimer === null) {
+          isReading = true;
+          silenceTimer = setTimeout(function () {
+            console.log('stop');
+            isReading = false;
+          }, 5000);
         }
-           }
+
+        if (isReading === true) {
+          secsLoaye++;
+
+          localStorage.setItem('secsLoaye', secsLoaye);
+          sec.textContent = String(secsLoaye).padStart(2, '0');
+
+
+
+
+
+          if (secsLoaye > 59) {
+            secsLoaye = 0;
+            sec.textContent = String(secsLoaye).padStart(2, '0');
+            localStorage.setItem('secsLoaye', secsLoaye);
+
+
+            minsLoaye++;
+            min.textContent = String(minsLoaye).padStart(2, '0');
+            localStorage.setItem('minsLoaye', minsLoaye);
+
+
+            centsLoaye += 17;
+            localStorage.setItem('centsLoaye', centsLoaye);
+            cent.textContent = String(centsLoaye).padStart(3, '0').slice(0, 2);
+
+            if (centsLoaye > 986) {
+              centsLoaye = 0;
+              cent.textContent = String(centsLoaye).padStart(3, '0').slice(0, 2);
+              madsLoaye++;
+              localStorage.setItem('madsLoaye', madsLoaye);
+              mad.textContent = String(madsLoaye).padStart(1, '0');
+            }
+
+
+            if (minsLoaye > 59) {
+              minsLoaye = 0;
+              localStorage.setItem('minsLoaye', minsLoaye);
+
+              hoursLoaye++;
+              hour.textContent = String(hoursLoaye).padStart(2, '0');
+              localStorage.setItem('hoursLoaye', hoursLoaye);
+
+            }
+          }
+        }
+
+      }, 1000)
+
     }
-     
-     }, 1000)
+    startAuido()
 
-}
-startAuido()
-  
 
-}
-test();
+  }
+  test();
 
-document.addEventListener('visibilitychange', () => {
-    if(document.hidden) {
-        clearInterval(startInterval);
-        startInterval = null;
-    } else if(startInterval === null)  {
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      clearInterval(startInterval);
+      startInterval = null;
+    } else if (startInterval === null) {
       test();
     }
+  });
+
+
+
+
+
+
+
+} else if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margin-right: 0.5rem;" src="img/chada.jpeg"> <span class="logo-text">الْأُسْتَاذَةُ شَدَى</span>`) {
+   hour.textContent = String(hoursChada).padStart(2, '0');
+  min.textContent = String(minsChada).padStart(2, '0');
+  sec.textContent = String(secsChada).padStart(2, '0');
+  cent.textContent = String(centsChada).padStart(3, '0').slice(0, 2);
+  mad.textContent = String(madsChada).padStart(1, '0');
+
+  splitText.forEach(element => {
+    const word = document.createElement('span');
+    word.innerHTML = `<span style="cursor:pointer">${element} </span>`;
+
+
+    text.appendChild(word);
+
+    const audio = speechSynthesis;
+    word.addEventListener('click', () => {
+      const thisword = new SpeechSynthesisUtterance(word.textContent);
+      console.log(word.textContent);
+      thisword.lang = 'fr-FR'
+      audio.speak(thisword);
+
+    })
+  });
+
+
+  let startInterval;
+
+  function test() {
+    async function getStream() {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: true
       });
+      return stream;
+    }
+
+    let audio = getStream;
+    let allPist = [];
+    async function startAuido() {
+      let pist = await audio();
+      const tracks = pist.getAudioTracks();
+      allPist.push(...tracks)
+
+      const audContext = new AudioContext();
+
+      const recup = audContext.createMediaStreamSource(pist);
+      const analyser = audContext.createAnalyser();
+      recup.connect(analyser);
+
+      const graphie = new Uint8Array(analyser.fftSize);
+
+      let silenceTimer = null;
+      let isReading = false;
+      startInterval = setInterval(function () {
+        let voixDetectee = false;
+        analyser.getByteTimeDomainData(graphie);
+
+        graphie.forEach(element => {
+          if (Math.abs(element - 128) > 10) {
+            console.log('start');
+            voixDetectee = true;
+          }
+        });
+
+        if (voixDetectee === true) {
+
+
+          clearTimeout(silenceTimer);
+          silenceTimer = null;
+          isReading = true;
+
+        } else if (silenceTimer === null) {
+          isReading = true;
+          silenceTimer = setTimeout(function () {
+            console.log('stop');
+            isReading = false;
+          }, 3000);
+        }
+
+        if (isReading === true) {
+          secsChada++;
+
+          localStorage.setItem('secsChada', secsChada);
+          sec.textContent = String(secsChada).padStart(2, '0');
+
+
+
+
+
+          if (secsChada > 59) {
+            secsChada = 0;
+            sec.textContent = String(secsChada).padStart(2, '0');
+            localStorage.setItem('secsChada', secsChada);
+
+
+            minsChada++;
+            min.textContent = String(minsChada).padStart(2, '0');
+            localStorage.setItem('minsChada', minsChada);
+
+
+            centsChada += 17;
+            localStorage.setItem('centsChada', centsChada);
+            cent.textContent = String(centsChada).padStart(3, '0').slice(0, 2);
+
+            if (centsChada > 986) {
+              centsChada = 0;
+              cent.textContent = String(centsChada).padStart(3, '0').slice(0, 2);
+              madsChada++;
+              localStorage.setItem('madsChada', madsChada);
+              mad.textContent = String(madsChada).padStart(1, '0');
+            }
+
+
+            if (minsChada > 59) {
+              minsChada = 0;
+              localStorage.setItem('minsChada', minsChada);
+
+              hoursChada++;
+              hour.textContent = String(hoursChada).padStart(2, '0');
+              localStorage.setItem('hoursChada', hoursChada);
+
+            }
+          }
+        }
+
+      }, 1000)
+
+    }
+    startAuido()
+
+
+  }
+  test();
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      clearInterval(startInterval);
+      startInterval = null;
+    } else if (startInterval === null) {
+      test();
+    }
+  });
+
+
+
+
+
+
+} else if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margin-right: 0.5rem;" src="img/mama.jpeg"> <span class="logo-text">الْأُسْتَاذَةُ خَدِيجَةُ</span>`) {
+  hour.textContent = String(hoursMama).padStart(2, '0');
+  min.textContent = String(minsMama).padStart(2, '0');
+  sec.textContent = String(secsMama).padStart(2, '0');
+  cent.textContent = String(centsMama).padStart(3, '0').slice(0, 2);
+  mad.textContent = String(madsMama).padStart(1, '0');
+
+  splitText.forEach(element => {
+    const word = document.createElement('span');
+    word.innerHTML = `<span style="cursor:pointer">${element} </span>`;
+
+
+    text.appendChild(word);
+
+    const audio = speechSynthesis;
+    word.addEventListener('click', () => {
+      const thisword = new SpeechSynthesisUtterance(word.textContent);
+      console.log(word.textContent);
+      thisword.lang = 'ar-SA'
+      audio.speak(thisword);
+
+    })
+  });
+
+
+  let startInterval;
+
+  function test() {
+    async function getStream() {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: true
+      });
+      return stream;
+    }
+
+    let audio = getStream;
+    let allPist = [];
+    async function startAuido() {
+      let pist = await audio();
+      const tracks = pist.getAudioTracks();
+      allPist.push(...tracks)
+
+      const audContext = new AudioContext();
+
+      const recup = audContext.createMediaStreamSource(pist);
+      const analyser = audContext.createAnalyser();
+      recup.connect(analyser);
+
+      const graphie = new Uint8Array(analyser.fftSize);
+
+      let silenceTimer = null;
+      let isReading = false;
+      startInterval = setInterval(function () {
+        let voixDetectee = false;
+        analyser.getByteTimeDomainData(graphie);
+
+        graphie.forEach(element => {
+          if (Math.abs(element - 128) > 10) {
+            console.log('start');
+            voixDetectee = true;
+          }
+        });
+
+        if (voixDetectee === true) {
+
+
+          clearTimeout(silenceTimer);
+          silenceTimer = null;
+          isReading = true;
+
+        } else if (silenceTimer === null) {
+          isReading = true;
+          silenceTimer = setTimeout(function () {
+            console.log('stop');
+            isReading = false;
+          }, 3000);
+        }
+
+        if (isReading === true) {
+          secsMama++;
+
+          localStorage.setItem('secsMama', secsMama);
+          sec.textContent = String(secsMama).padStart(2, '0');
+
+
+
+
+
+          if (secsMama > 59) {
+            secsMama = 0;
+            sec.textContent = String(secsMama).padStart(2, '0');
+            localStorage.setItem('secsMama', secsMama);
+
+
+            minsMama++;
+            min.textContent = String(mins).padStart(2, '0');
+            localStorage.setItem('minsMama', minsMama);
+
+
+            centsMama += 34;
+            localStorage.setItem('centsMama', centsMama);
+            cent.textContent = String(centsMama).padStart(3, '0').slice(0, 2);
+
+            if (centsMama > 986) {
+              centsMama = 0;
+              cent.textContent = String(centsMama).padStart(3, '0').slice(0, 2);
+              madsMama++;
+              localStorage.setItem('madsMama', madsMama);
+              mad.textContent = String(madsMama).padStart(1, '0');
+            }
+
+
+            if (minsMama > 59) {
+              minsMama = 0;
+              localStorage.setItem('minsMama', minsMama);
+
+              hoursMama++;
+              hour.textContent = String(hoursMama).padStart(2, '0');
+              localStorage.setItem('hoursMama', hoursMama);
+
+            }
+          }
+        }
+
+      }, 1000)
+
+    }
+    startAuido()
+
+
+  }
+  test();
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      clearInterval(startInterval);
+      startInterval = null;
+    } else if (startInterval === null) {
+      test();
+    }
+  });
+
+
+}
+
+
+
 
 
