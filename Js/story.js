@@ -117,7 +117,7 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
     word.addEventListener('click', () => {
       const thisword = new SpeechSynthesisUtterance(word.textContent);
       console.log(word.textContent);
-      thisword.lang = 'ar-SA'
+      thisword.lang = 'fr-FR'
       audio.speak(thisword);
 
     })
