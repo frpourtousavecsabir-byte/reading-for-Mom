@@ -227,7 +227,6 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
 
 
             minsLoaye++;
-            min.textContent = String(minsLoaye).padStart(2, '0');
             localStorage.setItem('minsLoaye', minsLoaye);
 
 
@@ -247,6 +246,7 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
             if (minsLoaye > 59) {
               minsLoaye = 0;
               localStorage.setItem('minsLoaye', minsLoaye);
+            min.textContent = String(minsLoaye).padStart(2, '0');
 
               hoursLoaye++;
               hour.textContent = String(hoursLoaye).padStart(2, '0');
@@ -404,7 +404,6 @@ speech.addEventListener('result', (event) => {
 
 
             minsChada++;
-            min.textContent = String(minsChada).padStart(2, '0');
             localStorage.setItem('minsChada', minsChada);
 
 
@@ -423,6 +422,7 @@ speech.addEventListener('result', (event) => {
 
             if (minsChada > 59) {
               minsChada = 0;
+             min.textContent = String(minsChada).padStart(2, '0');
               localStorage.setItem('minsChada', minsChada);
 
               hoursChada++;
@@ -582,7 +582,6 @@ speech.addEventListener('result', (event) => {
 
 
             minsMama++;
-            min.textContent = String(minsMama).padStart(2, '0');
             localStorage.setItem('minsMama', minsMama);
 
 
@@ -601,6 +600,7 @@ speech.addEventListener('result', (event) => {
 
             if (minsMama > 59) {
               minsMama = 0;
+             min.textContent = String(minsMama).padStart(2, '0');
               localStorage.setItem('minsMama', minsMama);
 
               hoursMama++;
