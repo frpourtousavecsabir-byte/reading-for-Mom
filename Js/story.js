@@ -489,11 +489,11 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
 
 
             minsMama++;
-            min.textContent = String(mins).padStart(2, '0');
+            min.textContent = String(minsMama).padStart(2, '0');
             localStorage.setItem('minsMama', minsMama);
 
 
-            centsMama += 34;
+            centsMama += 17;
             localStorage.setItem('centsMama', centsMama);
             cent.textContent = String(centsMama).padStart(3, '0').slice(0, 2);
 
