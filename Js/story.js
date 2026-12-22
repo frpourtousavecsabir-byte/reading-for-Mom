@@ -10,57 +10,6 @@ const picture = localStorage.getItem('img');
 //image en haut header
 
 
-/*
-const darkness = document.getElementById('text');
-const darknessButton = document.getElementById('darkness');
-
-const darkbut = document.querySelector('.darkbut');
-darkness.classList.add('toread');
-
-
-let saber =localStorage.getItem('saber');
-console.log(saber);
-
-if( saber === 'false') {
- darkness.classList.remove('toread');
-    darkbut.classList.remove('svgDark');
-  
-    darkness.classList.add('toreadDark');
-    darkbut.classList.add('svgDarkAfter');
-} else if(saber === 'true') {
-  darkness.classList.add('toread');
-    darkbut.classList.add('svgDark');
-  
-    darkness.classList.remove('toreadDark');
-    darkbut.classList.remove('svgDarkAfter');
-}
-darknessButton.addEventListener('click', ()=> {
-  if(darkbut.classList.contains('svgDark'))  {
-    darkness.classList.remove('toread');
-    darkbut.classList.remove('svgDark');
-  
-    darkness.classList.add('toreadDark');
-    darkbut.classList.add('svgDarkAfter');
-    saber = false;
-    localStorage.setItem('saber', saber);
-    console.log(saber);
-  } else {
-     darkness.classList.add('toread');
-    darkbut.classList.add('svgDark');
-  
-    darkness.classList.remove('toreadDark');
-    darkbut.classList.remove('svgDarkAfter');
-   saber = true;;
-   localStorage.setItem('saber', saber);
-   console.log(saber);
-  }
-});
-//darkness
-*/
-
-
-
-
 
 const text = document.getElementById('text');
 
@@ -100,22 +49,7 @@ let madsMama = Number(localStorage.getItem('madsMama')) || 0;
 
 if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margin-right: 0.5rem;" src="img/loaye.jpeg"> <span class="logo-text">الْأُسْتَاذَ لُؤَاي</span>`) {
   
-  const speech = new SpeechRecognition();
-  speech.lang =  'fr-FR'
-   speech.start();
-  let resultArray = [];
-
-  speech.addEventListener('result', (event) => {
-  let reslts = event.results[event.results.length - 1].isFinal;
-  if(reslts === true) {
-  let rslt = event.results[0][0].transcript
-  resultArray.push(...rslt.split(' '));
-  }
-  });
-
-  speech.onend = () => {
-    speech.start();
-  }
+  
   
   
 
@@ -187,16 +121,8 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
           }
         });
         
-        console.log(resultArray[resultArray.length-1]);
-       const continu = splitText.some(element => {
-          return element ===  resultArray[resultArray.length-1];
-       });
-    
-        if(continu) {
-          console.log('oh yeah');
-        }
         
-        if (voixDetectee === true && continu) {
+        if (voixDetectee === true) {
           
           clearTimeout(silenceTimer);
           silenceTimer = null;
@@ -207,7 +133,7 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
           silenceTimer = setTimeout(function () {
             console.log('stop');
             isReading = false;
-          }, 5000);
+          }, 1000);
         }
         
         if (isReading === true) {
@@ -282,22 +208,7 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
 
 } else if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margin-right: 0.5rem;" src="img/chada.jpeg"> <span class="logo-text">الْأُسْتَاذَةُ شَدَى</span>`) {
 
-const speech = new SpeechRecognition();
-speech.lang = 'ar-SA';
-speech.start();
 
- let rsltsArray = [];
-speech.addEventListener('result', (event) => {
- let reslts= event.results[event.results.length - 1].isFinal;
- if(reslts === true) {
- let rslt = event.results[0][0].transcript;
-  rsltsArray.push(...rslt.split(' '));
- }
-});
-
- speech.onend = () => {
-  speech.start();
- }
 
   hour.textContent = String(hoursChada).padStart(2, '0');
   min.textContent = String(minsChada).padStart(2, '0');
@@ -361,18 +272,10 @@ speech.addEventListener('result', (event) => {
           }
         });
 
-        splitText = splitText.map(word => word.replace(/[\u064B-\u065F\u0670]/g, ''));
+        
+       
 
-
-        console.log(rsltsArray[rsltsArray.length -1]);
-        const continu = splitText.some(element => {
-          return element === rsltsArray[rsltsArray.length -1]
-        })
-        if(continu) {
-          console.log('go');
-        }
-
-        if (voixDetectee === true && continu) {
+        if (voixDetectee === true) {
 
 
           clearTimeout(silenceTimer);
@@ -384,7 +287,7 @@ speech.addEventListener('result', (event) => {
           silenceTimer = setTimeout(function () {
             console.log('stop');
             isReading = false;
-          }, 3000);
+          }, 1000);
         }
 
         if (isReading === true) {
@@ -458,22 +361,7 @@ speech.addEventListener('result', (event) => {
 
 } else if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margin-right: 0.5rem;" src="img/mama.jpeg"> <span class="logo-text">الْأُسْتَاذَةُ خَدِيجَةُ</span>`) {
 
-  const speech = new SpeechRecognition();
-speech.lang = 'ar-SA';
-speech.start();
-
- let rsltsArray = [];
-speech.addEventListener('result', (event) => {
- let reslts= event.results[event.results.length - 1].isFinal;
- if(reslts === true) {
- let rslt = event.results[0][0].transcript;
-  rsltsArray.push(...rslt.split(' '));
- }
-});
-
- speech.onend = () => {
-  speech.start();
- }
+ 
 
 
   hour.textContent = String(hoursMama).padStart(2, '0');
@@ -539,18 +427,13 @@ speech.addEventListener('result', (event) => {
         });
 
 
-        splitText = splitText.map(word => word.replace(/[\u064B-\u065F\u0670]/g, ''));
+       
 
 
-        console.log(rsltsArray[rsltsArray.length -1]);
-        const continu = splitText.some(element => {
-          return element === rsltsArray[rsltsArray.length -1]
-        })
-        if(continu) {
-          console.log('go');
-        }
+       
+        
 
-        if (voixDetectee === true && continu) {
+        if (voixDetectee === true) {
 
 
           clearTimeout(silenceTimer);
@@ -562,7 +445,7 @@ speech.addEventListener('result', (event) => {
           silenceTimer = setTimeout(function () {
             console.log('stop');
             isReading = false;
-          }, 3000);
+          }, 1000);
         }
 
         if (isReading === true) {
