@@ -45,7 +45,8 @@ let madsMama = Number(localStorage.getItem('madsMama')) || 0;
 
 
 
-
+let audContext;
+ let tracks;
 
 if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margin-right: 0.5rem;" src="img/loaye.jpeg"> <span class="logo-text">الْأُسْتَاذَ لُؤَاي</span>`) {
   
@@ -95,10 +96,10 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
     let allPist = [];
     async function startAuido() {
       let pist = await audio();
-      const tracks = pist.getAudioTracks();
+       tracks = pist.getAudioTracks();
       allPist.push(...tracks)
 
-      const audContext = new AudioContext();
+       audContext = new AudioContext();
 
       const recup = audContext.createMediaStreamSource(pist);
 
@@ -133,7 +134,7 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
           silenceTimer = setTimeout(function () {
             console.log('stop');
             isReading = false;
-          }, 1000);
+          }, 5000);
         }
         
         if (isReading === true) {
@@ -153,6 +154,7 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
 
 
             minsLoaye++;
+             min.textContent = String(minsLoaye).padStart(2, '0');
             localStorage.setItem('minsLoaye', minsLoaye);
 
 
@@ -164,15 +166,15 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
               centsLoaye = 0;
               cent.textContent = String(centsLoaye).padStart(3, '0').slice(0, 2);
               madsLoaye++;
-              localStorage.setItem('madsLoaye', madsLoaye);
               mad.textContent = String(madsLoaye).padStart(1, '0');
+              localStorage.setItem('madsLoaye', madsLoaye);
             }
 
 
             if (minsLoaye > 59) {
               minsLoaye = 0;
+              min.textContent = String(minsLoaye).padStart(2, '0');
               localStorage.setItem('minsLoaye', minsLoaye);
-            min.textContent = String(minsLoaye).padStart(2, '0');
 
               hoursLoaye++;
               hour.textContent = String(hoursLoaye).padStart(2, '0');
@@ -195,7 +197,13 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
     if (document.hidden) {
       clearInterval(startInterval);
       startInterval = null;
+      audContext.close();
+      tracks.forEach(track => {
+        track.stop();
+      })
     } else if (startInterval === null) {
+       audContext.close();
+      tracks.stop();
       test();
     }
   });
@@ -248,10 +256,10 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
     let allPist = [];
     async function startAuido() {
       let pist = await audio();
-      const tracks = pist.getAudioTracks();
+       tracks = pist.getAudioTracks();
       allPist.push(...tracks)
 
-      const audContext = new AudioContext();
+       audContext = new AudioContext();
 
       const recup = audContext.createMediaStreamSource(pist);
       const analyser = audContext.createAnalyser();
@@ -287,7 +295,7 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
           silenceTimer = setTimeout(function () {
             console.log('stop');
             isReading = false;
-          }, 1000);
+          }, 5000);
         }
 
         if (isReading === true) {
@@ -307,6 +315,7 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
 
 
             minsChada++;
+             min.textContent = String(minsChada).padStart(2, '0');
             localStorage.setItem('minsChada', minsChada);
 
 
@@ -349,7 +358,12 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
     if (document.hidden) {
       clearInterval(startInterval);
       startInterval = null;
+      audContext.close();
+     tracks.forEach(track => {
+        track.stop();
+      })
     } else if (startInterval === null) {
+      
       test();
     }
   });
@@ -389,7 +403,7 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
 
 
   let startInterval;
-
+ 
   function test() {
     async function getStream() {
       const stream = await navigator.mediaDevices.getUserMedia({
@@ -402,10 +416,10 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
     let allPist = [];
     async function startAuido() {
       let pist = await audio();
-      const tracks = pist.getAudioTracks();
+      tracks = pist.getAudioTracks();
       allPist.push(...tracks)
 
-      const audContext = new AudioContext();
+       audContext = new AudioContext();
 
       const recup = audContext.createMediaStreamSource(pist);
       const analyser = audContext.createAnalyser();
@@ -445,7 +459,7 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
           silenceTimer = setTimeout(function () {
             console.log('stop');
             isReading = false;
-          }, 1000);
+          }, 5000);
         }
 
         if (isReading === true) {
@@ -465,6 +479,7 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
 
 
             minsMama++;
+            min.textContent = String(minsMama).padStart(2, '0');
             localStorage.setItem('minsMama', minsMama);
 
 
@@ -507,6 +522,10 @@ if (readerImg.innerHTML === `<img style="height: 2rem; border-radius: 50%; margi
     if (document.hidden) {
       clearInterval(startInterval);
       startInterval = null;
+      audContext.close();
+      tracks.forEach(track => {
+        track.stop();
+      })
     } else if (startInterval === null) {
       test();
     }
