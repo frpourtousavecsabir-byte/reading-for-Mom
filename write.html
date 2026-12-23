@@ -292,7 +292,7 @@ const passer = document.getElementById('passer');
 const audio = speechSynthesis;
 
  let i = Math.random() * phrases.length
- let index = Math.floor(i);
+ let index = Number(localStorage.getItem('index')) || Math.floor(i);
   const thisPhrase  = new SpeechSynthesisUtterance(phrases[index]);
   thisPhrase.lang = 'ar-SA';
   thisPhrase.rate = 0.75;
@@ -314,7 +314,7 @@ passer.addEventListener('click', () => {
   reponse.classList.remove('resultV');
   reponse.classList.add('phrProA');
   reponse.textContent = '..............'
-  
+  localStorage.setItem('index', index);
 });
 
 ecoute.addEventListener('click', ()=> {
