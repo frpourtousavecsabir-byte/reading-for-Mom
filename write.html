@@ -53,7 +53,7 @@
 
     <div class="textButton">
       <div class="toread" id="text">
-        <diV class="divEcoute"><img src="svg/volume_up_24dp_48752C_FILL0_wght400_GRAD0_opsz24.svg"><p class="listen">اِسْتَمِعْ جَيِّدًا</p> </diV>
+        <diV class="divEcoute"><img src="svg/volume_up_24dp_48752C_FILL0_wght400_GRAD0_opsz24.svg"><p class="listen">اِسْتَمِعْ جَيِّدًا.</p> </diV>
         <div>
           <p style="margin-right: -5.4rem; margin-top: -3.1rem; "><span class="phrPro">الْجُمْلَةُ الْمَنْطُوقَةُ </span>:<span class="phrProA" id="reponse"> ..............</span></p>
           <div style="display: flex; justify-content: space-between; ">
@@ -308,7 +308,6 @@ passer.addEventListener('click', () => {
   input.value = '';
   result.textContent = '';
   reponse.textContent = '';
-  const thisPhrase  = new SpeechSynthesisUtterance(phrases[index]);
   thisPhrase.lang = 'ar-SA';
   thisPhrase.rate = 0.75;
   audio.speak(thisPhrase);
