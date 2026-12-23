@@ -308,6 +308,9 @@ passer.addEventListener('click', () => {
   input.value = '';
   result.textContent = '';
   reponse.textContent = '';
+  const thisPhrase  = new SpeechSynthesisUtterance(phrases[index]);
+  thisPhrase.lang = 'ar-SA';
+  thisPhrase.rate = 0.75;
   audio.speak(thisPhrase);
   reponse.classList.remove('resultV');
   reponse.classList.add('phrProA');
