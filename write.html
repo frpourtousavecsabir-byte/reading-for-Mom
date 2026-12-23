@@ -307,6 +307,11 @@ passer.addEventListener('click', () => {
   console.log(phrases[index].replace(/[\u064B-\u065F]/g, ''));
   input.value = '';
   result.textContent = '';
+  reponse.textContent = '';
+  audio.speak(thisPhrase);
+  reponse.classList.remove('resultV');
+  reponse.classList.add('phrProA');
+  reponse.textContent = '..............'
   
 });
 
@@ -325,9 +330,9 @@ verifier.addEventListener('click', () => {
     result.textContent = 'أَحْسَنْتَ! اِنْتَقِلْ إِلَى التَّالِي.'
     result.classList.add('resultV');
     reponse.textContent = ' ' +phrases[index];
-     reponse.classList.add('resultV');
    reponse.classList.remove('phrProA');
     reponse.classList.add('resultV');
+    audio.speak(thisPhrase);
   console.log('right');
   } else if(input.value.trim() === '') {
     result.textContent = 'لَمْ تَكْتُبْ شَيْئًا.'
