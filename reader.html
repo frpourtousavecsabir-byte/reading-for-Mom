@@ -44,6 +44,19 @@
     
   </header>
   <h1>قِصَصِي</h1>
+  <h2>ااِنْقَرْ وَابْدَأْ تَعَلُّمَ الْكِتَابَةِ</h2>
+  <div id="write" style="text-align: center; "><button style="
+   padding: 0rem 2.5rem;
+   margin-top: 0.25rem;
+   margin-bottom: 1rem;
+   font-size: 1.75rem;
+      font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+      color:#ac8414;
+      background-color: #f8ebc9;
+      border-radius: 15px;
+      border: solid 1px;
+  ">ابْدَأْ تَعَلُّمَ</button></div>
+  
   <h2>اِخْتَرْ قِصَّةً وَابْدَأْ قِرَاءَتَهَا.</h2>
 
   <div id="all"></div>
@@ -511,6 +524,15 @@ Ce soir-là, Hind comprend que la boîte ne garde pas seulement de vieux objets.
    });
  });
  }
+
+
+
+
+ const write =  document.getElementById('write');
+
+ write.addEventListener('click', ()=> {
+  window.location.href = 'write.html'
+ });
 
 </script>
 
