@@ -105,7 +105,7 @@ const audio = speechSynthesis;
 
  let i = Math.random() * phrases.length
  let index = Math.floor(i);
-  let thisPhrase  = new SpeechSynthesisUtterance(phrases[index].replace(/[\u064B-\u065F]/g, ''));
+  let thisPhrase  = new SpeechSynthesisUtterance(phrases[index]);
   thisPhrase.lang = 'ar-SA';
   thisPhrase.rate = 0.1;
   audio.speak(thisPhrase);
@@ -152,7 +152,8 @@ voir.addEventListener('click', ()=> {
 input.addEventListener('input', ()=> {
   let toVerify = input.value.split('');
   result.textContent = input.value;
-  let res = phrases[index].split('');
+  let res = phrases[index].replace(/[\u064B-\u065F]/g, '').split('');
+ 
   
   console.log(toVerify.length + 'veri');
   for(let i =0; i<= toVerify.length-1;) {
@@ -160,7 +161,7 @@ input.addEventListener('input', ()=> {
     console.log(res[i]);
     console.log(toVerify[i]);
     console.log(i);
-    if(res[i] === toVerify[i]) {
+    if(res[i]=== toVerify[i]) {
           result.classList.add('resultV');
           result.classList.remove('resultF');
           console.log('yes');
