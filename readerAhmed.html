@@ -161,11 +161,6 @@ right.addEventListener('click', () => {
   }
 
   pass();
-  const thisWord = new SpeechSynthesisUtterance(lettres[i].lettre);
-  thisWord.lang = 'ar-SA';
-  thisWord.rate = 0.3;
-  audio.speak(thisWord);
-  console.log(i);
 });
 
 left.addEventListener('click', () => {
@@ -181,19 +176,16 @@ left.addEventListener('click', () => {
 function pass() {
   console.log(i + 'i');
    const thisWordLettre = new SpeechSynthesisUtterance(lettres[i].lettre);
-  const thisWordWord= new SpeechSynthesisUtterance(lettres[i].mot);
    thisWordLettre.lang = 'ar-SA';
-  thisWordLettre.rate = 0.3;
-  audio.speak(thisWordLettre);
-  audio.onend = () => {
+   thisWordLettre.rate = 0.3;
+   audio.speak(thisWordLettre);
+   audio.onend = () => {
+    const thisWordWord= new SpeechSynthesisUtterance(lettres[i].mot);
     audio.speak(thisWordWord);
   }
   img.innerHTML = `<img class="img" src="${lettres[i].img}">`
   minLettre.innerHTML = `${lettres[i].minLettre}`
   
-
-  img.innerHTML = `<img class="img" src="${lettres[i].img}">`
-  minLettre.innerHTML = `${lettres[i].minLettre}`
   
   localStorage.setItem('i', i);
 }
