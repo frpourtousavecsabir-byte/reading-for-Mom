@@ -92,7 +92,7 @@
         <div>
           <span id="img"></span>
           <span class="minLettre" id="minLettre"></span>
-          <img class="svg" src="svg/volume_up_24dp_48752C_FILL0_wght400_GRAD0_opsz24.svg">
+          <img id="speaker" class="svg" src="svg/volume_up_24dp_48752C_FILL0_wght400_GRAD0_opsz24.svg">
          </div>
        
        <img id="right" class="right" src="svg/keyboard_double_arrow_right_24dp_48752C_FILL0_wght400_GRAD0_opsz24.svg">
@@ -115,6 +115,7 @@
   let lettres = [
   { id: 0, lettre: 'ا', minLettre: 'ا', mot: 'أَسَدٌ', img: 'img/asad.webp' },
   { id: 1, lettre: 'با', minLettre: 'ب', mot: 'بَابٌ', img: 'img/bab.webp' },
+   
   { id: 2, lettre: 'تا', minLettre: 'ت', mot: 'تُفَّاحٌ', img: 'img/pomme.webp' },
   { id: 3, lettre: 'ثا', minLettre: 'ث', mot: 'ثَوْبٌ', img: 'img/tissu.webp' },
   { id: 4, lettre: 'جا', minLettre: 'ج', mot: 'جَمَلٌ', img: 'img/beau.webp' },
@@ -148,6 +149,7 @@ let i = Number(localStorage.getItem('i')) || 0;
 const text = document.getElementById('text');
 const right =  document.getElementById('right');
 const left =  document.getElementById('left');
+const speaker = document.getElementById('speaker');
 const minLettre =  document.getElementById('minLettre');
 const img =  document.getElementById('img');
 
@@ -173,18 +175,37 @@ left.addEventListener('click', () => {
  
 });
 
-function pass() {
-  console.log(i + 'i');
-   const thisWordLettre = new SpeechSynthesisUtterance(lettres[i].lettre);
+function speak() {
+  const thisWordLettre = new SpeechSynthesisUtterance(lettres[i].lettre);
    thisWordLettre.lang = 'ar-SA';
    thisWordLettre.rate = 0.3;
    audio.speak(thisWordLettre);
-   audio.onend = () => {
+   
+   thisWordLettre.onend = () => {
+    audio.cancel();
     const thisWordWord= new SpeechSynthesisUtterance(lettres[i].mot);
+    console.log(lettres[i].mot);
+     thisWordLettre.lang = 'ar-SA';
+   thisWordLettre.rate = 0.3;
     audio.speak(thisWordWord);
+    thisWordWord.onend = () => {
+      audio.cancel();
+    }
   }
-  img.innerHTML = `<img class="img" src="${lettres[i].img}">`
-  minLettre.innerHTML = `${lettres[i].minLettre}`
+}
+
+speaker.addEventListener('click', () => {
+  speak();
+});
+
+
+
+function pass() {
+  img.innerHTML = `<img class="img" src="${lettres[i].img}">`;
+  minLettre.innerHTML = `${lettres[i].minLettre}`;
+
+  speak();
+   
   
   
   localStorage.setItem('i', i);
