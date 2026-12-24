@@ -110,7 +110,10 @@ const audio = speechSynthesis;
   thisPhrase.rate = 0.1;
   audio.speak(thisPhrase);
   thisPhrase.onend = () => {
-    audio.speak(thisPhrase);
+    setTimeout(function() {
+      audio.speak(thisPhrase);
+
+    }, 1500);
   }
 
 passer.addEventListener('click', () => {
