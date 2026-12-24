@@ -46,6 +46,10 @@
   </header>
    <h1 >قُرَّاءُ الْيَوْمِ</h1>
    <div class="lecteurs">
+    <div id="ahmed" class="divReader">
+       <img style="height: 2rem; border-radius: 50%; margin-right: 0.5rem;" src="img/ahmed.jpeg"> 
+        <span class="logo-text">الأُسْتَاذُ أَحْمَدُ</span>
+    </div>
     <div id="mama" class="divReader">
        <img style="height: 2rem; border-radius: 50%; margin-right: 0.5rem;" src="img/mama.jpeg"> 
         <span class="logo-text">الْأُسْتَاذَةُ خَدِيجَةُ</span>
@@ -59,6 +63,7 @@
        <img style="height: 2rem; border-radius: 50%; margin-right: 0.5rem;" src="img/chada.jpeg"> 
         <span class="logo-text"> الْأُسْتَاذَةُ شَدَى</span>
     </div>
+    
    </div>
 
   <main class="js-main">
@@ -96,6 +101,15 @@ loaye.addEventListener('click',() =>{
   const img = `<img style="height: 2rem; border-radius: 50%; margin-right: 0.5rem;" src="img/loaye.jpeg">`
   localStorage.setItem('mamaImg', img);
   window.location.href = 'reader.html'
+});
+
+const ahmed =  document.getElementById('ahmed');
+ahmed.addEventListener('click',() =>{
+  const name = `الأُسْتَاذُ أَحْمَدُ`
+  localStorage.setItem('mamaName', name );
+  const img = `<img style="height: 2rem; border-radius: 50%; margin-right: 0.5rem;" src="img/ahmed.jpeg">`
+  localStorage.setItem('mamaImg', img);
+  window.location.href = 'readerAhmed.html'
 });
 
 
